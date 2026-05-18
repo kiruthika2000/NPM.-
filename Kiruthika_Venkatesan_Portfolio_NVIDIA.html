@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Senior PM · AI Inference · Developer Platforms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d10;
+  --bg-elev: #15181d;
+  --bg-elev-2: #1c2027;
+  --ink: #f0f2f5;
+  --ink-soft: #a8b0bd;
+  --ink-muted: #5d6675;
+  --accent: #76b900;
+  --accent-glow: rgba(118, 185, 0, 0.15);
+  --accent-soft: #5a8f00;
+  --rule: rgba(240, 242, 245, 0.06);
+  --rule-strong: rgba(240, 242, 245, 0.14);
+  --code-bg: #0a0c0f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-weight: 400;
+  font-size: 16px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Grid pattern background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(118, 185, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(118, 185, 0, 0.02) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at top, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at top, black 20%, transparent 80%);
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 56px;
+  position: relative;
+  z-index: 2;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+.display { font-family: 'Space Grotesk', sans-serif; }
+
+/* ============ NAV ============ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 13, 16, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+}
+
+.nav-logo svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.nav-logo-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.nav-mark .pipe {
+  color: var(--ink-muted);
+  margin: 0 4px;
+}
+
+.nav-mark .role {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--bg-elev);
+}
+
+.nav-links a .dot {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid var(--accent);
+}
+
+.nav-cta:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.nav-cta::before {
+  content: '$';
+  opacity: 0.7;
+}
+
+/* ============ HERO ============ */
+.hero {
+  padding: 140px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule-strong);
+  border-radius: 100px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 56px;
+}
+
+.hero-tag .dot-green {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--accent); }
+  50% { opacity: 0.5; box-shadow: 0 0 4px var(--accent); }
+}
+
+.hero-tag .accent-text {
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(56px, 8.5vw, 132px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 40px;
+  color: var(--ink);
+  max-width: 1200px;
+}
+
+.hero h1 .mono-accent {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  color: var(--accent);
+  font-size: 0.85em;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 .underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .underline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  bottom: 0.05em;
+  width: calc(100% + 4px);
+  height: 0.12em;
+  background: var(--accent);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.hero-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 400;
+  line-height: 1.55;
+  max-width: 760px;
+  margin-bottom: 56px;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+}
+
+.hero-tagline strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-tagline code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 96px;
+}
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid var(--accent);
+}
+
+.cta-primary:hover {
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.cta-primary::before {
+  content: '>';
+  font-weight: 700;
+}
+
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cta-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Code block-style stats panel */
+.hero-stats {
+  background: var(--code-bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.hero-stats-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--rule);
+}
+
+.window-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+}
+
+.window-dot.red { background: #ff5f56; }
+.window-dot.yellow { background: #ffbd2e; }
+.window-dot.green { background: #27c93f; }
+
+.hero-stats-header .path {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-left: 16px;
+}
+
+.hero-stats-body {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 0;
+}
+
+.hero-stat {
+  padding: 28px 24px 26px;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.hero-stat:hover {
+  background: var(--bg-elev);
+}
+
+.hero-stat:last-child { border-right: none; }
+
+.stat-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-key::before {
+  content: '>';
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.stat-value .unit {
+  font-size: 18px;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.stat-detail {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+/* ============ SECTION ============ */
+.section {
+  padding: 120px 0;
+  position: relative;
+}
+
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+.section-eyebrow::before {
+  content: '##';
+  color: var(--ink-muted);
+}
+
+.section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 880px;
+  color: var(--ink);
+  margin-bottom: 64px;
+}
+
+.section h2 .accent-text {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+/* ============ ABOUT ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-prose {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.about-prose p { margin-bottom: 24px; }
+.about-prose p:first-child {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 36px;
+  letter-spacing: -0.015em;
+}
+
+.about-prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.about-prose em {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.about-prose code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.about-spec-card {
+  background: var(--code-bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  position: sticky;
+  top: 96px;
+}
+
+.about-spec-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-spec-header .path {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-left: 12px;
+}
+
+.about-spec-body {
+  padding: 8px 0;
+}
+
+.about-spec-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 18px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.about-spec-row:last-child { border-bottom: none; }
+
+.about-spec-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.about-spec-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.about-spec-val .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 2px 4px 2px 0;
+}
+
+/* ============ CASE STUDIES ============ */
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.case-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.case-card:hover {
+  border-color: rgba(118, 185, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.case-card-header {
+  padding: 24px 32px;
+  background: var(--code-bg);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.case-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.case-num::before { content: '#'; opacity: 0.6; }
+
+.case-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  background: var(--bg-elev-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+}
+
+.case-meta {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.case-card-body {
+  padding: 44px 48px;
+}
+
+.case-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+  color: var(--ink);
+  max-width: 900px;
+}
+
+.case-card h3 .accent {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+.case-summary {
+  font-family: 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 44px;
+  max-width: 920px;
+}
+
+.case-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  margin-bottom: 40px;
+}
+
+.case-section h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.case-section h4::before {
+  content: '//';
+  color: var(--ink-muted);
+}
+
+.case-section p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.case-section p code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.case-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule-strong);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.case-result {
+  padding: 24px 22px;
+  background: var(--bg-elev);
+  transition: background 0.2s ease;
+}
+
+.case-result:hover { background: var(--bg-elev-2); }
+
+.case-result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.case-result-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.case-result-value .accent { color: var(--accent); }
+
+.case-result-detail {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+/* ============ APPROACH ============ */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.approach-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 20px;
+  padding: 28px 28px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.approach-item:hover {
+  border-color: rgba(118, 185, 0, 0.25);
+  background: var(--bg-elev-2);
+}
+
+.approach-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.approach-content h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.approach-content h4 .accent {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.approach-content p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.approach-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+/* ============ CONTACT ============ */
+.contact {
+  padding: 140px 0 120px;
+  text-align: left;
+}
+
+.contact h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 7vw, 108px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+
+.contact h2 .accent-text {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+.contact-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-bottom: 56px;
+  line-height: 1.55;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 800px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.contact-card::after {
+  content: '↗';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  color: var(--ink-muted);
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  background: var(--bg-elev-2);
+  border-color: rgba(118, 185, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.contact-card:hover::after {
+  color: var(--accent);
+  transform: translate(4px, calc(-50% - 4px));
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.contact-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.contact-card-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1, .hero-tagline, .hero-tag, .hero-cta-row, .hero-stats {
+  animation: fadeUp 1s ease-out backwards;
+}
+
+.hero-tag { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.15s; }
+.hero-tagline { animation-delay: 0.4s; }
+.hero-cta-row { animation-delay: 0.55s; }
+.hero-stats { animation-delay: 0.7s; }
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+[data-reveal].in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .container, nav { padding-left: 40px; padding-right: 40px; }
+  .nav-links { gap: 4px; }
+  .nav-links a { padding: 6px 10px; font-size: 11px; }
+  .hero { padding: 80px 0 72px; }
+  .hero-stats-body { grid-template-columns: repeat(2, 1fr); }
+  .hero-stat:nth-child(2) { border-right: none; }
+  .hero-stat:nth-child(1), .hero-stat:nth-child(2) { border-bottom: 1px solid var(--rule); }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-spec-card { position: static; }
+  .case-content { grid-template-columns: 1fr; gap: 32px; }
+  .case-results { grid-template-columns: 1fr; }
+  .case-card-body { padding: 36px 28px; }
+  .approach-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .section { padding: 80px 0; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 14px 24px; flex-wrap: wrap; gap: 12px; }
+  .nav-links { display: none; }
+  .container { padding-left: 24px; padding-right: 24px; }
+  .hero { padding: 56px 0 56px; }
+  .hero-stats-body { grid-template-columns: 1fr; }
+  .hero-stat { border-right: none !important; border-bottom: 1px solid var(--rule); }
+  .hero-stat:last-child { border-bottom: none; }
+  .case-card-body { padding: 28px 20px; }
+  .case-card-header { padding: 20px 24px; gap: 10px; }
+  .case-meta { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span class="nav-logo-text">KV</span>
+    </div>
+    <span>kiruthikavenkat2704</span>
+    <span class="pipe">/</span>
+    <span class="role">portfolio</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about"><span class="dot">●</span>about</a>
+    <a href="#work"><span class="dot">●</span>work</a>
+    <a href="#approach"><span class="dot">●</span>approach</a>
+  </div>
+  <a href="#contact" class="nav-cta">contact</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">
+      <span class="dot-green"></span>
+      <span><span class="accent-text">status:</span> open to Senior PM roles · AI inference · developer platforms · 0→1</span>
+    </div>
+
+    <h1>
+      Building<br>
+      AI inference<br>
+      <span class="underline">platforms<br>developers <span class="mono-accent">trust.</span></span>
+    </h1>
+
+    <p class="hero-tagline">
+      Senior Product Manager with <strong>5+ years</strong> shipping <code>AI inference</code>, <code>agent frameworks</code>, and <code>developer-facing APIs/SDKs at scale</code>. I work at the intersection of platform infrastructure and developer experience — where one well-designed abstraction can unblock a thousand customers.
+    </p>
+
+    <div class="hero-cta-row">
+      <a href="#work" class="cta-primary">selected work</a>
+      <a href="mailto:kiruthikavenkat2704@gmail.com" class="cta-secondary">email me</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stats-header">
+        <span class="window-dot red"></span>
+        <span class="window-dot yellow"></span>
+        <span class="window-dot green"></span>
+        <span class="path">~/portfolio/stats.json</span>
+      </div>
+      <div class="hero-stats-body">
+        <div class="hero-stat">
+          <div class="stat-key">business_outcomes</div>
+          <div class="stat-value">$19.8<span class="unit">M</span></div>
+          <div class="stat-detail">Shipped across AI/ML & platform products</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-key">platform_services</div>
+          <div class="stat-value">14<span class="unit">+</span></div>
+          <div class="stat-detail">Reusable APIs/SDKs in production</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-key">ai_workflows</div>
+          <div class="stat-value">20<span class="unit">+</span></div>
+          <div class="stat-detail">LLM-powered features shipped</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-key">on_time_launches</div>
+          <div class="stat-value">4 / 4</div>
+          <div class="stat-detail">Consecutive on-time releases</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-eyebrow">about</div>
+    <h2>I build platforms<br>that disappear into <span class="accent-text">developer workflows</span>.</h2>
+
+    <div class="about-grid">
+      <div class="about-prose">
+        <p>I'm a Senior Product Manager who works where <em>technical depth</em> meets <em>developer empathy</em> — the kind of platform PM whose roadmap reads like a well-designed SDK changelog and whose customer interviews start with "let me see the stack trace."</p>
+
+        <p>For 5+ years I've shipped technical products at the intersection of <strong>AI inference</strong>, <strong>agent frameworks</strong>, and <strong>developer-facing APIs/SDKs at scale</strong>. My core craft is the boring-but-load-bearing stuff: idempotency contracts, retry semantics, language-binding ergonomics, the difference between an SDK that wins integrations and one that quietly loses them.</p>
+
+        <p>I treat <code>0 → 1</code> as a real discipline, not a vibe. Discovery sprints with 40+ technical interviews. Tight feedback loops with <code>design-partners</code>. A backlog that channels community signal back into the roadmap, not one that fights it. Production launches that ship on time because the architecture tradeoffs were resolved upfront, not improvised at deadline.</p>
+
+        <p>What I want to build next: AI inference platforms that developers actually want to use. Open-source projects with healthy contributor cultures. Agent frameworks that abstract the right things and expose the rest. <strong>Platforms that earn trust by what they refuse to compromise on</strong>.</p>
+      </div>
+
+      <aside class="about-spec-card">
+        <div class="about-spec-header">
+          <span class="window-dot red"></span>
+          <span class="window-dot yellow"></span>
+          <span class="window-dot green"></span>
+          <span class="path">profile.toml</span>
+        </div>
+        <div class="about-spec-body">
+          <div class="about-spec-row">
+            <span class="about-spec-key">role</span>
+            <span class="about-spec-val">Senior PM</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="about-spec-key">focus</span>
+            <span class="about-spec-val">
+              <span class="badge">AI INFERENCE</span>
+              <span class="badge">AGENTS</span>
+              <span class="badge">DEV PLATFORMS</span>
+              <span class="badge">0→1</span>
+            </span>
+          </div>
+          <div class="about-spec-row">
+            <span class="about-spec-key">stack</span>
+            <span class="about-spec-val">Claude · GPT-4 · Gemini · AWS Lambda · API Gateway · EventBridge · K8s-adj · SQL · Python</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="about-spec-key">edu</span>
+            <span class="about-spec-val">MS IT — Denver (3.97/4.0)<br>BE CS — Anna Univ (3.8/4.0)</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="about-spec-key">certs</span>
+            <span class="about-spec-val">AWS AI Practitioner · AWS Cloud Practitioner · Azure AI-900 · CSPO</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="about-spec-key">location</span>
+            <span class="about-spec-val">Santa Clara, CA</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-eyebrow">selected work</div>
+    <h2>Three platforms.<br><span class="accent-text">// one operating system.</span></h2>
+
+    <div class="case-grid">
+
+      <!-- CASE 1 -->
+      <article class="case-card" data-reveal>
+        <div class="case-card-header">
+          <span class="case-num">01</span>
+          <span class="case-tag">AI INFERENCE</span>
+          <span class="case-tag">AGENTS</span>
+          <span class="case-tag">0→1</span>
+          <span class="case-meta">14 months · Lead Senior PM</span>
+        </div>
+        <div class="case-card-body">
+          <h3>AI agent platform <span class="accent">/* developers actually shipped on. */</span></h3>
+          <p class="case-summary">Twelve enterprise customers needed AI-driven workflow automation for high-volume, judgment-intensive tasks: document classification, exception triage, customer-support routing. We built the platform around it — APIs, SDKs, the eval harness, all of it.</p>
+
+          <div class="case-content">
+            <div class="case-section">
+              <h4>the problem</h4>
+              <p>The model wasn't the hard part — the platform around it was. Prompt versioning, evaluation harnesses, retrieval-augmented generation, fallback flows, structured logging, the kind of <code>observability</code> that lets you ship without crossing your fingers. Engineering wanted to ship fast; customer-success wanted reliability; developers wanted SDKs that didn't fight them.</p>
+            </div>
+            <div class="case-section">
+              <h4>my approach</h4>
+              <p>40+ founder-style discovery interviews with senior technical customers. Translated developer pain into a prioritized roadmap. Designed SDK ergonomics (idempotency keys, retry strategies, language bindings) before any feature work began. Drove architecture tradeoffs with engineering on inference latency, model serving patterns, and serverless cold-start mitigation. Established a contributor-style feedback loop that channeled community signal back into the roadmap.</p>
+            </div>
+          </div>
+
+          <div class="case-results">
+            <div class="case-result">
+              <div class="case-result-label">task_completion</div>
+              <div class="case-result-value">+<span class="accent">84</span>%</div>
+              <div class="case-result-detail">Across 4 product categories</div>
+            </div>
+            <div class="case-result">
+              <div class="case-result-label">time_per_task</div>
+              <div class="case-result-value">−<span class="accent">62</span>%</div>
+              <div class="case-result-detail">Faster developer outcomes</div>
+            </div>
+            <div class="case-result">
+              <div class="case-result-label">annual_savings</div>
+              <div class="case-result-value">$<span class="accent">9.6</span>M</div>
+              <div class="case-result-detail">Projected at run-rate</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 2 -->
+      <article class="case-card" data-reveal>
+        <div class="case-card-header">
+          <span class="case-num">02</span>
+          <span class="case-tag">DEVELOPER APIs/SDKs</span>
+          <span class="case-tag">INFRASTRUCTURE</span>
+          <span class="case-meta">14 months · Lead Senior PM</span>
+        </div>
+        <div class="case-card-body">
+          <h3>From 12% errors to 1.4%, <span class="accent">/* one SDK redesign. */</span></h3>
+          <p class="case-summary">A top-5 US bank's payment-rules engine had a 12% error rate — quietly costing $2M+ per quarter in reconciliation work. Six teams, three systems, no shared source of truth. The fix was a platform problem, not a feature problem.</p>
+
+          <div class="case-content">
+            <div class="case-section">
+              <h4>the problem</h4>
+              <p>Payment logic lived across three systems with subtle inconsistencies. Each month-end produced a backlog of disputes, reconciliations, and one-off corrections. The deeper issue: every consuming team had built its own client integration, each handling <code>idempotency</code> and retries differently. The platform needed an opinionated SDK before the platform needed more features.</p>
+            </div>
+            <div class="case-section">
+              <h4>my approach</h4>
+              <p>Four-week discovery. Shadowed 12 commission analysts. Mapped rule logic across all three systems. Architected the migration to a single event-driven engine on AWS (API Gateway → Lambda → EventBridge → SQS with idempotency keys). Designed the developer SDK first — language bindings, error semantics, retry strategy, observability hooks. Productized 14 reusable services with structured API versioning and deprecation policy.</p>
+            </div>
+          </div>
+
+          <div class="case-results">
+            <div class="case-result">
+              <div class="case-result-label">error_rate</div>
+              <div class="case-result-value"><span class="accent">12% → 1.4%</span></div>
+              <div class="case-result-detail">Post-migration</div>
+            </div>
+            <div class="case-result">
+              <div class="case-result-label">adoption</div>
+              <div class="case-result-value">+<span class="accent">84</span>%</div>
+              <div class="case-result-detail">Across 6 internal consumer teams</div>
+            </div>
+            <div class="case-result">
+              <div class="case-result-label">annual_savings</div>
+              <div class="case-result-value">$<span class="accent">9.6</span>M</div>
+              <div class="case-result-detail">Projected</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 3 -->
+      <article class="case-card" data-reveal>
+        <div class="case-card-header">
+          <span class="case-num">03</span>
+          <span class="case-tag">AI EVAL</span>
+          <span class="case-tag">DEVELOPER EXPERIENCE</span>
+          <span class="case-tag">0→1</span>
+          <span class="case-meta">9 months · Lead PM</span>
+        </div>
+        <div class="case-card-body">
+          <h3>An eval framework <span class="accent">/* before every agent ship. */</span></h3>
+          <p class="case-summary">Production AI agents serving 12 enterprise customers had no evaluation rigor — prompt-iteration was reactive, regressions surfaced in customer feedback, and nobody had a shared definition of "agent quality."</p>
+
+          <div class="case-content">
+            <div class="case-section">
+              <h4>the problem</h4>
+              <p>AI agents were shipping based on vibes. Every prompt change was a roll of the dice — improve one cohort, silently break another. Engineering wanted a quality bar before adding more agents to the platform. Customer-facing teams wanted faster iteration. Nobody could answer: <em>"Is this version better than the last one, and by how much?"</em></p>
+            </div>
+            <div class="case-section">
+              <h4>my approach</h4>
+              <p>Built the evaluation framework with three layers: <code>golden_datasets</code> (curated, versioned, owned by domain experts), <code>regression_tests</code> (run on every prompt change), and <code>online_ab_tests</code> (with statistical significance gating). Defined agent-quality KPIs: precision, recall, hallucination rate, latency P95, cost-per-call. Every agent feature now ships with its own evaluation suite before it touches production.</p>
+            </div>
+          </div>
+
+          <div class="case-results">
+            <div class="case-result">
+              <div class="case-result-label">quality_regressions</div>
+              <div class="case-result-value">−<span class="accent">71</span>%</div>
+              <div class="case-result-detail">Customer-impacting incidents</div>
+            </div>
+            <div class="case-result">
+              <div class="case-result-label">iteration_cycle</div>
+              <div class="case-result-value">4w → <span class="accent">3d</span></div>
+              <div class="case-result-detail">Prompt-iteration time</div>
+            </div>
+            <div class="case-result">
+              <div class="case-result-label">task_completion</div>
+              <div class="case-result-value">+<span class="accent">84</span>%</div>
+              <div class="case-result-detail">Across agent categories</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="section" id="approach">
+  <div class="container">
+    <div class="section-eyebrow">how i work</div>
+    <h2>Six rules <span class="accent-text">// for platform PMs</span> who ship.</h2>
+
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="approach-icon">01</div>
+        <div class="approach-content">
+          <h4>The SDK <span class="accent">is the product</span></h4>
+          <p>Most platforms have a great architecture and an SDK developers tolerate. The platforms that win do the reverse. Idempotency keys, error semantics, language ergonomics — these are product decisions, not implementation details.</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-icon">02</div>
+        <div class="approach-content">
+          <h4>Be a peer to <span class="accent">engineering</span></h4>
+          <p>If I can't reason about distributed systems, <code>idempotency</code>, and exception handling in the same room as the engineers, I'm not actually doing technical PM work. I keep my technical depth sharp as deliberate practice.</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-icon">03</div>
+        <div class="approach-content">
+          <h4>Channel community <span class="accent">signal</span></h4>
+          <p>Every developer-facing platform needs a feedback loop with its consumers. GitHub issues, design-partner reviews, contributor support — these aren't community management. They're the highest-signal product research available.</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-icon">04</div>
+        <div class="approach-content">
+          <h4><span class="accent">0 → 1</span> is a real discipline</h4>
+          <p>Greenfield isn't a vibe — it's a sequence. Discovery, scoping, anti-scope, technical RFCs, integration partners, design-partners, the patient first 90 days where the platform's edges get drawn. I love that work.</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-icon">05</div>
+        <div class="approach-content">
+          <h4>Architecture <span class="accent">tradeoffs</span> are decisions</h4>
+          <p>Cold-start latency vs cost. Synchronous vs async. Streaming vs batched. I bring these to engineering as <em>decisions with tradeoffs documented</em>, not as questions to outsource. Then I get out of the way and let engineering own the implementation.</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-icon">06</div>
+        <div class="approach-content">
+          <h4>Ship — <span class="accent">then iterate</span></h4>
+          <p>I'd rather ship a smaller v1 with clear KPIs and an iteration plan than a perfect v2 that arrives a quarter late. Four consecutive on-time releases isn't a happy accident.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-eyebrow">get in touch</div>
+    <h2>Let's build<br>something <span class="accent-text">load-bearing</span>.</h2>
+    <p class="contact-tagline">Open to Senior PM and Senior Technical PM roles in AI inference, agent platforms, developer experience, and 0→1 product environments.</p>
+
+    <div class="contact-grid">
+      <a href="mailto:kiruthikavenkat2704@gmail.com" class="contact-card">
+        <div class="contact-icon">@</div>
+        <div class="contact-card-content">
+          <span class="contact-card-label">email</span>
+          <span class="contact-card-value">kiruthikavenkat2704@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+17208135590" class="contact-card">
+        <div class="contact-icon">#</div>
+        <div class="contact-card-content">
+          <span class="contact-card-label">phone</span>
+          <span class="contact-card-value">(+1) 720-813-5590</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+const reveals = document.querySelectorAll('[data-reveal]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
